@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>햄스터 소개 홈페이지</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: #f8f9fb;
+            color: #222;
+        }
+
+        /* 네비게이션 바 스타일 */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 32px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        nav button {
+            background: #eceff3;
+            border: none;
+            padding: 10px 18px;
+            margin-left: 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 15px;
+        }
+
+        nav button:hover {
+            background: #d9dce1;
+        }
+
+        /* 페이지 기본 스타일 */
+        .page {
+            display: none;
+            padding: 40px 24px;
+            max-width: 900px;
+            margin: auto;
+            opacity: 0;
+            transition: opacity 0.35s;
+        }
+
+        .active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* 제목 */
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin-top: 5px;
+            font-weight: 400;
+            color: #666;
+        }
+
+        /* 기본 정보 사진 */
+        .profile-img {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        /* 갤러리 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            border-radius: 16px;
+        }
+
+        /* 카드 박스 */
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            margin-top: 20px;
+        }
+
+        /* 링크 버튼 */
+        .link-btn {
+            display: inline-block;
+            background: #4e6ef2;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            text-decoration: none;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .link-btn:hover {
+            background: #3d59d6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 네비게이션 -->
+    <nav>
+        <div class="logo">🐹 Hamster World</div>
+        <div>
+            <button onclick="showPage('home')">홈</button>
+            <button onclick="showPage('info')">기본 정보</button>
+            <button onclick="showPage('gallery')">사진 & 갤러리</button>
+            <button onclick="showPage('links')">추천 링크</button>
+        </div>
+    </nav>
+
+    <!-- 홈 -->
+    <section id="home" class="page active">
+        <h1>햄스터 홈페이지</h1>
+        <h2>귀여운 우리 햄스터를 소개합니다 🐹</h2>
+
+        
+    </section>
+
+    <!-- 기본 정보 -->
+    <section id="info" class="page">
+        <h1>햄스터 기본 정보</h1>
+
+        <img src="img1.jpg" class="profile-img" />
+
+        <div class="card">
+            <p><strong>이름:</strong> 우리 햄찌</p>
+            <p><strong>종류:</strong> 드워프 / 곰젤리 같은 귀여움</p>
+            <p><strong>성격:</strong> 먹는 걸 좋아하며 순둥순둥함</p>
+            <p><strong>특징:</strong> 호기심이 많고 손 위에 잘 올라옴</p>
+        </div>
+    </section>
+
+    <!-- 사진 & 갤러리 -->
+    <section id="gallery" class="page">
+        <h1>사진 & 갤러리</h1>
+
+        <div class="gallery-grid">
+            <img src="img1.jpg" />
+            <img src="img2.jpg" />
+            <img src="img3.jpg" />
+            <img src="img4.jpg" />
+        </div>
+
+      
+    </section>
+
+    <!-- 추천 링크 -->
+    <section id="links" class="page">
+        <h1>추천 링크</h1>
+
+        <div class="card">
+            <p>아래 버튼을 누르면 해당 페이지로 이동합니다.</p>
+
+            <a class="link-btn" href="https://www.coupang.com/vp/products/6596070427?itemId=14903205599&vendorItemId=82141922912" target="_blank">
+                🛒 햄스터 사료 쇼핑몰
+            </a>
+
+            <br>
+
+            <a class="link-btn" href="https://www.youtube.com/watch?v=2IwAOj-iCNo" target="_blank">
+                📘 햄스터 케어 가이드
+            </a>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>© 2025 박성현. All rights reserved.</footer>
+
+    <!-- 페이지 전환 스크립트 -->
+    <script>
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(sec => sec.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    </script>
+
+</body>
+</html>
